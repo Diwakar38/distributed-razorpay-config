@@ -37,14 +37,6 @@ spring:
       properties:
         spring.json.trusted.packages: "com.projects.razorpay.*"
 
-  eureka:
-    client:
-      serviceUrl:
-        defaultZone: http://localhost:8761/eureka/
-    instance:
-      prefer-ip-address: true
-      hostname: localhost
-
   app:
     kafka:
       topics:
@@ -89,11 +81,11 @@ spring:
   config:
     activate:
       on-profile: k8s
-    import: "optional:configserver:http://config-server.razorpay-core.svc.cluster.local:8888"
+    import: "optional:configserver:http://config-service.razorpay-core.svc.cluster.local:8888"
 
   cloud:
     config:
-      uri: http://config-server.razorpay-core.svc.cluster.local:8888
+      uri: http://config-service.razorpay-core.svc.cluster.local:8888
       fail-fast: false
     discovery:
       enabled: false
